@@ -182,6 +182,7 @@ func CreateAkpReleaseFile() api.Release {
 						"chart-packer crd-only --input charts/akp-installer --output charts",
 						"make gen-chart-doc",
 						"./hack/scripts/update-catalog.sh",
+						"make bundle TAG=${RELEASE} VERSION=${RELEASE}",
 						"make gen fmt",
 					},
 				},

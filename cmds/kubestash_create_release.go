@@ -119,6 +119,8 @@ func CreateKubeStashReleaseFile() api.Release {
 						"make chart-kubestash-operator CHART_VERSION=${KUBESTASH_KUBESTASH_TAG} CHART_REGISTRY=${CHART_REGISTRY} CHART_REGISTRY_URL=${CHART_REGISTRY_URL}",
 						"make chart-kubestash-ui-server CHART_VERSION=${KUBESTASH_UI_SERVER_TAG} CHART_REGISTRY=${CHART_REGISTRY} CHART_REGISTRY_URL=${CHART_REGISTRY_URL}",
 
+						"make bundle TAG=${RELEASE} VERSION=${RELEASE}",
+
 						"make refresh",
 					},
 				},
