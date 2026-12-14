@@ -365,6 +365,8 @@ func CreateKubeDBReleaseFile() api.Release {
 
 						"./hack/scripts/update-chart-dependencies.sh",
 						"sudo make bundle TAG=${RELEASE} VERSION=${RELEASE}",
+						// sudo leaves root-owned files (eg, bin/); restore ownership so that `make refresh` can write to them
+						"sudo chown -R runner:runner .",
 
 						"make refresh",
 					},
